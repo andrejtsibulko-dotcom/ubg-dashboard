@@ -84,12 +84,13 @@ box-shadow:0 0 12px rgba(77,163,255,.8);animation:ld 5s cubic-bezier(.1,.6,.2,1)
     window.google = {script: {run: mk(null, null)}};
   }.toString() + ')(' + JSON.stringify(EXEC) + ');';
 
-  fetch(EXEC + '?api=html&k=' + encodeURIComponent(k) + '&tab=' + encodeURIComponent(tab))
+  fetch(EXEC + '?api=html&nolog=1&k=' + encodeURIComponent(k) + '&tab=' + encodeURIComponent(tab))
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d.ok) { fail(d.error || 'Невалиден линк.'); return; }
       var h = d.html.replace('<head>', '<head><scr' + 'ipt>' + shim + '</scr' + 'ipt>');
       clearTimeout(slow);
+      try { new Image().src = EXEC + '?api=act&k=' + encodeURIComponent(k) + '&e=' + encodeURIComponent('влизане') + '&_=' + Date.now(); } catch (e) {}
       try { var w = bar.firstElementChild, px = w.getBoundingClientRect().width; w.style.animation = 'none'; w.style.width = px + 'px'; void w.offsetWidth; w.style.transition = 'width .22s ease-out'; w.style.width = '100%'; } catch (e) {}
       setTimeout(function () { document.open(); document.write(h); document.close(); }, 260);
     })
