@@ -25,6 +25,8 @@ box-shadow:0 0 12px rgba(77,163,255,.8);animation:ld 5s cubic-bezier(.1,.6,.2,1)
 @keyframes ld{0%{width:0}35%{width:55%}70%{width:82%}100%{width:92%}}
 .cap{position:absolute;left:0;right:0;text-align:center;bottom:7vh;color:#8d97aa;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 
+#gr{position:absolute;left:0;right:0;top:100%;margin-top:22px;text-align:center;color:#dfe6f3;font-size:20px;font-weight:600;letter-spacing:.01em;opacity:0;animation:grin .9s ease .5s forwards}
+@keyframes grin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #retry{display:none;position:absolute;bottom:15vh;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);color:#dfe6f3;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 22px;font-size:14px}</style>
 </head>
 <body>
@@ -54,7 +56,7 @@ box-shadow:0 0 12px rgba(77,163,255,.8);animation:ld 5s cubic-bezier(.1,.6,.2,1)
 <use href="#lp" fill="url(#fg)"/>
 <use href="#lp" fill="#fff" filter="url(#bev)" opacity=".9"/>
 <g clip-path="url(#cp)"><g class="sweep"><rect x="0" y="-40" width="150" height="460" fill="url(#shine)" transform="skewX(-18)"/></g></g>
-</svg>
+</svg><div id="gr"></div>
 </div><div class="bar" id="bar"><i></i></div><div class="cap" id="cap">Зареждам данните…</div><button id="retry">Опитай пак</button></div>
 <script>
 (function () {
@@ -62,6 +64,7 @@ box-shadow:0 0 12px rgba(77,163,255,.8);animation:ld 5s cubic-bezier(.1,.6,.2,1)
   try { var tg = window.Telegram && Telegram.WebApp; if (tg) { tg.ready(); tg.expand(); } } catch (e) {}
   var q = new URLSearchParams(location.search), k = q.get('k') || '', tab = q.get('tab') || '';
   var m = document.getElementById('cap'), bar = document.getElementById('bar'), ld = document.getElementById('ld'), btn = document.getElementById('retry');
+  try { var gn = localStorage.getItem('ubg_nm_' + k); if (gn) document.getElementById('gr').textContent = 'Здравей, ' + gn; } catch (e) {}
   var slow = setTimeout(function () { if (btn) btn.style.display = 'block'; }, 30000);
   function fail(t) { clearTimeout(slow); m.textContent = t; bar.style.display = 'none'; btn.style.display = 'block'; }
   btn.onclick = function () { location.reload(); };
